@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kodlama Günlüğü 🌸</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+  
+  <!-- CSS Dosya bağ -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+  <!-- Floating decos -->
+  <div class="deco" style="top:12%;left:6%;animation-delay:0s">🦋</div>
+  <div class="deco" style="top:38%;left:92%;animation-delay:1s">☁️</div>
+  <div class="deco" style="top:72%;left:4%;animation-delay:2s">🌳</div>
+  <div class="deco" style="top:80%;left:88%;animation-delay:0.5s">🌻</div>
+  <div class="deco" style="top:55%;left:50%;animation-delay:1.5s;font-size:22px">✨</div>
+
+  <!-- Header -->
+  <header>
+    <a class="site-logo" onclick="showPage('home')">🌸 Kodlama Günlüğü</a>
+    <nav>
+      <button class="nav-btn active" onclick="showPage('home')" id="nav-home">Ana Sayfa</button>
+      <button class="nav-btn" onclick="showPage('blog')" id="nav-blog">Blog 📖</button>
+      <button class="nav-btn" onclick="showPage('about')" id="nav-about">Hakkımda 💫</button>
+      <button class="nav-btn" onclick="showPage('game')" id="nav-game">Bug Avı 🐛</button>
+    </nav>
+    <div class="bug-score">🐛 <span id="totalScore">0</span></div>
+  </header>
+
+  <!-- anasayfa -->
+  <div class="page active" id="page-home">
+    <div class="hero">
+      <div class="avatar-wrap">૮ ྀིᴗ͈ . ᴗ͈ ྀིა</div>
+      <h1>Merhaba, ben Melisa! ✨</h1>
+      <p class="tagline">Yazılım Mühendisliği Öğrencisi · Web Geliştirici · Çaysever ☕</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('blog')">Blogumu Oku 📖</button>
+        <button class="btn-secondary" onclick="showPage('about')">Beni Tanı 💜</button>
+      </div>
+    </div>
+
+    <div class="section-wrap">
+      <div class="about-strip">
+        <div class="av">🌸</div>
+        <div style="flex:1">
+          <h2>Kısaca Ben</h2>
+          <p>Yakın Doğu Üniversitesi'nde 3. yılımdayım. Kod yazarken hata mesajlarıyla konuşmayı seven(!), pastel tonlarla tasarım yapmaktan keyif alan bir yazılım öğrencisiyim. Algoritma çözmek kadar tatlı arayüzler tasarlamayı da seviyorum.</p>
+          <div class="skills-row">
+            <span class="skill-chip">HTML & CSS 🪄</span>
+            <span class="skill-chip">JavaScript 🔮</span>
+            <span class="skill-chip">Python 🐍</span>
+            <span class="skill-chip">Problem Çözme 🔍</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="section-title">Son Yazılarım ₍ᐢ. .ᐢ₎ ₊˚⊹♡</p>
+      <div class="featured-grid" id="featuredGrid"></div>
+    </div>
+  </div>
+
+  <!-- blog -->
+  <div class="page" id="page-blog">
+    <div class="blog-wrap">
+      <div class="blog-header">
+        <h1>Kodlama Günlüğüm 📖</h1>
+        <p>Hoşgeldinizzz 🌸</p>
+      </div>
+      <div class="filter-row" id="filterRow"></div>
+      <div class="blog-list" id="blogList"></div>
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </div>
+
+  <!-- post -->
+  <div class="page" id="page-post">
+    <div class="post-wrap">
+      <button class="back-btn" onclick="goBack()">← Geri Dön</button>
+      <div class="post-full">
+        <div class="tag" id="postTag"></div>
+        <h1 id="postTitle"></h1>
+        <p class="meta" id="postMeta"></p>
+        <div class="post-body" id="postBody"></div>
+      </div>
+      <div class="post-nav">
+        <button id="prevPostBtn" onclick="navigatePost(-1)" disabled>
+          <span>← Önceki Yazı</span>
+          <span id="prevPostTitle"></span>
+        </button>
+        <button class="right" id="nextPostBtn" onclick="navigatePost(1)" disabled>
+          <span>Sonraki Yazı →</span>
+          <span id="nextPostTitle"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- about -->
+  <div class="page" id="page-about">
+    <div class="about-wrap">
+      <div class="about-hero">
+        <div class="big-av">૮ ྀིᴗ͈ . ᴗ͈ ྀིა</div>
+        <h1>Melisa Naykı</h1>
+        <p class="sub">Yazılım Mühendisliği Öğrencisi | Web Geliştirici | Çaysever ☕</p>
+      </div>
+
+      <div class="about-card">
+        <h2>📖 Hakkımda</h2>
+        <p>Yakın Doğu Üniversitesi'nde Yazılım Mühendisliği bölümünün 3. yılındayım. Kod yazarken hata mesajlarıyla konuşmayı seven (!), modern web teknolojileriyle uğraşan, temiz kod yazmaya gayret eden, tasarımlara tatlı dokunuşlar katmaktan hoşlanan bir öğrenciyim.</p>
+        <p style="margin-top:0.8rem">Hem algoritmik problemleri çözmeyi hem de kullanıcı dostu, interaktif arayüzler tasarlamayı seviyorum. Bir de çay. Çok çay. ☕</p>
+      </div>
+
+      <div class="about-card">
+        <h2>🌸 Yeteneklerim</h2>
+        <div class="skills-grid">
+          <div class="skill-item"><div class="emoji">🌐</div><span>HTML & CSS</span></div>
+          <div class="skill-item"><div class="emoji">🔮</div><span>JavaScript</span></div>
+          <div class="skill-item"><div class="emoji">🐍</div><span>Python</span></div>
+          <div class="skill-item"><div class="emoji">📖</div><span>Java</span></div>
+          <div class="skill-item"><div class="emoji">🎨</div><span>UI Tasarım</span></div>
+          <div class="skill-item"><div class="emoji">🔍</div><span>Problem Çözme</span></div>
+          <div class="skill-item"><div class="emoji">🌿</div><span>Git & GitHub</span></div>
+        </div>
+      </div>
+
+      <div class="about-card">
+        <h2>⭐ Projelerim</h2>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div><h4>Habit Tracker 🌸</h4><p>Günlük plan yapmayı kolaylaştıran ve alışkanlıkları kontrol etmeyi sağlayan bir web uygulaması.</p></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div><h4>Ders seçim programı 🌸</h4><p>İlk staj projem. Üniversitem için, öğrencilerin kaldığı ve geçtiği dersleri baz alarak yeni dönemde otomatik ders seçimi yapan program. </p></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+             <div><h4>E-Ticaret sitesi 🌸</h4><p>Arkadaşımla ortak yaptığımız Java Spring Boot, PostgreSQL ve JavaScript kullanılarak full-stack geliştirilen; ürün yönetimi, sepet işlemleri ve sipariş takibi süreçlerini içeren dinamik bir e-ticaret platformu.</p></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div><h4>Kişisel Blog 🌸</h4><p>Ödev olarak başlayıp sonradan çok içime sinen bu sayfa. Pastel renkler, hareketli emojiler ve bug avlama oyunuyla.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-card">
+        <h2>💌 İletişim</h2>
+        <p>Benimle konuşmak ister misin? Bir proje fikrin mi var? Veya sadece çay arkadaşı mı arıyorsun? 🍵</p>
+        <div class="skills-row" style="margin-top:1rem">
+          <span class="skill-chip">📧 20232083@std.neu.edu.tr</span>
+          <span class="skill-chip">🐙 github.com/melisanyki</span>
+          <span class="skill-chip">💼 https://tr.linkedin.com/in/melisa-naykı-91547b353</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- tatlış oyunnn -->
+  <div class="page" id="page-game">
+    <div class="game-wrap">
+      <div class="game-header">
+        <h1>Bug Avı 🐛</h1>
+        <p>Ekrandaki böceği yakala! Seviye arttıkça hızlanır ov yeah! 👾</p>
+      </div>
+      <div class="game-stats">
+        <div class="stat-box">
+          <div class="label">Skor</div>
+          <div class="value" id="gameScore">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">Seviye</div>
+          <div class="value" id="gameLevel">1</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">En İyi</div>
+          <div class="value" id="gameBest">0</div>
+        </div>
+      </div>
+      <div class="game-area" id="gameArea">
+        <div class="game-bug" id="gameBug">🐛</div>
+      </div>
+      <div class="game-level">
+        <span>Seviye</span>
+        <div class="level-bar"><div class="level-fill" id="levelBar" style="width:0%"></div></div>
+        <span id="levelProgress">0/5</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Sevgiyle yapıldı 🌸 · Melisa Naykı · 2026</p>
+    <p style="margin-top:4px">Boş yere tıkla, çiçek aç! 🌺</p>
+  </footer>
+</div>
+
+<!-- Modal -->
+<div class="modal-backdrop" id="modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- JavaScript Dosyam Bağlantısı -->
+<script src="script.js"></script>
+</body>
+</html>
